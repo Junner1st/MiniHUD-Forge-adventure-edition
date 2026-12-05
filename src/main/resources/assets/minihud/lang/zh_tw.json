@@ -322,7 +322,7 @@
     "minihud.config.info_toggle.comment.infoLookingAtArmorToughness": "顯示玩家注視的實體護甲韌性",
     "minihud.config.info_toggle.comment.infoLookingAtBlock": "顯示當前玩家正在觀察的方塊",
     "minihud.config.info_toggle.comment.infoLookingAtBlockInChunk": "顯示玩家正在觀察的方塊所處的區塊位置資訊",
-    "minihud.config.info_toggle.comment.infoLookingAtDragonStage": "顯示玩家注視的 Ice and Fire CE 龍的階段",
+    "minihud.config.info_toggle.comment.infoLookingAtDragonStage": "顯示玩家注視的 Ice and Fire CE 龍的階段，最遠 100 格",
     "minihud.config.info_toggle.comment.infoLookingAtEffects": "顯示玩家看到的實體的狀態效果。\n如果伺服器存在 Servux，可以看到更多資料。",
     "minihud.config.info_toggle.comment.infoLookingAtEntity": "顯示玩家看到的實體名稱和生命值。\n如果伺服器存在 Servux，可以看到更多資料。",
     "minihud.config.info_toggle.comment.infoLookingAtPlayerExp": "Show another Player's experience values.",

@@ -322,7 +322,7 @@
     "minihud.config.info_toggle.comment.infoLookingAtArmorToughness": "Show the armor toughness of the entity being looked at",
     "minihud.config.info_toggle.comment.infoLookingAtBlock": "Show which block the player is currently looking at",
     "minihud.config.info_toggle.comment.infoLookingAtBlockInChunk": "Show which block within its containing chunk\nthe player is currently looking at",
-    "minihud.config.info_toggle.comment.infoLookingAtDragonStage": "Show the stage of the Ice and Fire CE dragon being looked at",
+    "minihud.config.info_toggle.comment.infoLookingAtDragonStage": "Show the stage of the Ice and Fire CE dragon being looked at, up to 100 blocks away",
     "minihud.config.info_toggle.comment.infoLookingAtEffects": "Show the entities active status effects when looked at.\n§6More data can be seen if used with Servux§r",
     "minihud.config.info_toggle.comment.infoLookingAtEntity": "Show the entity name and health when looked at.\n§6More data can be seen if used with Servux§r",
     "minihud.config.info_toggle.comment.infoLookingAtPlayerExp": "Show another Player's experience values.",

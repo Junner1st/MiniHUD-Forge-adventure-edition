@@ -34,6 +34,7 @@ import net.minecraft.entity.mob.ZombieEntity;
 import net.minecraft.entity.mob.ZombieVillagerEntity;
 import net.minecraft.entity.passive.*;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.projectile.ProjectileUtil;
 import net.minecraft.inventory.EnderChestInventory;
 import net.minecraft.item.*;
 import net.minecraft.nbt.NbtCompound;
@@ -98,6 +99,7 @@ import fi.dy.masa.minihud.util.MiscUtils;
 public class RenderHandler implements IRenderer
 {
     private static final RenderHandler INSTANCE = new RenderHandler();
+    private static final double DRAGON_STAGE_RANGE = 100.0D;
 
     private final MinecraftClient mc;
     private final DataStorage data;
@@ -1398,7 +1400,9 @@ public class RenderHandler implements IRenderer
         }
         else if (type == InfoToggle.LOOKING_AT_DRAGON_STAGE)
         {
-            if (mc.crosshairTarget instanceof EntityHitResult hit)
+            Entity camera = mc.getCameraEntity();
+            if (camera != null && ProjectileUtil.getCollision(camera,
+                    candidate -> !candidate.isSpectator() && candidate.canHit(), DRAGON_STAGE_RANGE) instanceof EntityHitResult hit)
             {
                 IceAndFireCompat.getDragonStage(hit.getEntity()).ifPresent(stage ->
                         this.addLineI18n("minihud.info_line.looking_at_dragon_stage", stage));
