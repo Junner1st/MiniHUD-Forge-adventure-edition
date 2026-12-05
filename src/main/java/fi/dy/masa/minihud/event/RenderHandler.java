@@ -1363,11 +1363,36 @@ public class RenderHandler implements IRenderer
                 }
             }
         }
-        else if (type == InfoToggle.LOOKING_AT_ARMOR)
+        else if (type == InfoToggle.LOOKING_AT_ARMOR || type == InfoToggle.LOOKING_AT_ARMOR_TOUGHNESS)
         {
+            if (this.addedTypes.contains(InfoToggle.LOOKING_AT_ARMOR) ||
+                this.addedTypes.contains(InfoToggle.LOOKING_AT_ARMOR_TOUGHNESS))
+            {
+                return;
+            }
+
             if (mc.crosshairTarget instanceof EntityHitResult hit && hit.getEntity() instanceof LivingEntity living)
             {
-                this.addLineI18n("minihud.info_line.looking_at_armor", living.getArmor());
+                boolean showArmor = InfoToggle.LOOKING_AT_ARMOR.getBooleanValue();
+                boolean showToughness = InfoToggle.LOOKING_AT_ARMOR_TOUGHNESS.getBooleanValue();
+
+                if (showArmor && showToughness)
+                {
+                    this.addLineI18n("minihud.info_line.looking_at_armor_and_toughness", living.getArmor(),
+                            living.getAttributeValue(EntityAttributes.GENERIC_ARMOR_TOUGHNESS));
+                }
+                else if (showArmor)
+                {
+                    this.addLineI18n("minihud.info_line.looking_at_armor", living.getArmor());
+                }
+                else
+                {
+                    this.addLineI18n("minihud.info_line.looking_at_armor_toughness",
+                            living.getAttributeValue(EntityAttributes.GENERIC_ARMOR_TOUGHNESS));
+                }
+
+                this.addedTypes.add(InfoToggle.LOOKING_AT_ARMOR);
+                this.addedTypes.add(InfoToggle.LOOKING_AT_ARMOR_TOUGHNESS);
             }
         }
         else if (type == InfoToggle.ENTITY_VARIANT)
