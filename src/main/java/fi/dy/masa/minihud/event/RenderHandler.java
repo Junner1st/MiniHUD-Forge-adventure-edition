@@ -1363,6 +1363,13 @@ public class RenderHandler implements IRenderer
                 }
             }
         }
+        else if (type == InfoToggle.LOOKING_AT_ARMOR)
+        {
+            if (mc.crosshairTarget instanceof EntityHitResult hit && hit.getEntity() instanceof LivingEntity living)
+            {
+                this.addLineI18n("minihud.info_line.looking_at_armor", living.getArmor());
+            }
+        }
         else if (type == InfoToggle.ENTITY_VARIANT)
         {
             if (mc.crosshairTarget != null && mc.crosshairTarget.getType() == HitResult.Type.ENTITY)
