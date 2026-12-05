@@ -87,6 +87,7 @@ public enum InfoToggle implements IConfigInteger, IHotkeyTogglable
     LOOKING_AT_ENTITY       ("infoLookingAtEntity",         false, ""),
     LOOKING_AT_ARMOR        ("infoLookingAtArmor",          false, ""),
     LOOKING_AT_ARMOR_TOUGHNESS ("infoLookingAtArmorToughness", false, ""),
+    LOOKING_AT_DRAGON_STAGE ("infoLookingAtDragonStage",    false, ""),
     LOOKING_AT_EFFECTS      ("infoLookingAtEffects",        false, ""),
     LOOKING_AT_PLAYER_EXP   ("infoLookingAtPlayerExp",      false, ""),
     ZOMBIE_CONVERSION       ("infoZombieConversion",        false, ""),

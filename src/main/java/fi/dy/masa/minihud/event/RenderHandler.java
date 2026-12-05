@@ -76,6 +76,7 @@ import fi.dy.masa.malilib.util.nbt.NbtBlockUtils;
 import fi.dy.masa.malilib.util.nbt.NbtEntityUtils;
 import fi.dy.masa.malilib.util.nbt.NbtKeys;
 import fi.dy.masa.malilib.util.time.TimeFormat;
+import fi.dy.masa.minihud.compat.iceandfire.IceAndFireCompat;
 import fi.dy.masa.minihud.config.Configs;
 import fi.dy.masa.minihud.config.InfoToggle;
 import fi.dy.masa.minihud.config.RendererToggle;
@@ -1393,6 +1394,14 @@ public class RenderHandler implements IRenderer
 
                 this.addedTypes.add(InfoToggle.LOOKING_AT_ARMOR);
                 this.addedTypes.add(InfoToggle.LOOKING_AT_ARMOR_TOUGHNESS);
+            }
+        }
+        else if (type == InfoToggle.LOOKING_AT_DRAGON_STAGE)
+        {
+            if (mc.crosshairTarget instanceof EntityHitResult hit)
+            {
+                IceAndFireCompat.getDragonStage(hit.getEntity()).ifPresent(stage ->
+                        this.addLineI18n("minihud.info_line.looking_at_dragon_stage", stage));
             }
         }
         else if (type == InfoToggle.ENTITY_VARIANT)
